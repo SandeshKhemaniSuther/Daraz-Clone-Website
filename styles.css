@@ -1,0 +1,32 @@
+    /* Configure Tailwind to use the 'Inter' font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f5;
+        }
+
+        /* Custom brand colors for easier use */
+        .brand-orange {
+            background-color: #f85606;
+        }
+
+        .brand-orange-text {
+            color: #f85606;
+        }
+
+        .brand-orange-hover:hover {
+            background-color: #e54c05;
+        }
+
+        /* Custom scrollbar for product grid on mobile: Hide scrollbar but allow scrolling */
+        .scroll-x::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scroll-x {
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }

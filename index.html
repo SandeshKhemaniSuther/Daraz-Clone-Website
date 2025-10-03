@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daraz Clone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configure Tailwind to use the 'Inter' font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f5;
+        }
+
+        /* Custom brand colors for easier use */
+        .brand-orange {
+            background-color: #f85606;
+        }
+
+        .brand-orange-text {
+            color: #f85606;
+        }
+
+        .brand-orange-hover:hover {
+            background-color: #e54c05;
+        }
+
+        /* Custom scrollbar for product grid on mobile: Hide scrollbar but allow scrolling */
+        .scroll-x::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scroll-x {
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <header class="bg-orange-500 shadow-md sticky top-0 z-50">
+            <div class="bg-orange-500 hidden sm:block text-xs py-1">
+        <div class="max-w-7xl mx-auto px-4 flex justify-end space-x-6 text-gray-600">
+            <a href="#" class="hover:text text-white transition">Save More on App</a>
+            <a href="#" class="hover:text text-white transition">Sell on Draz</a>
+            <a href="#" class="hover:text text-white transition">Customer Care</a>
+            <a href="#" class="hover:text text-white transition">Login</a>
+            <a href="#" class="hover:text text-white transition">Signup</a>
+        </div>
+    </div>
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <a href="#" class="text-3xl font-extrabold text-white tracking-tight">DARAZ</a>
+            </div>
+
+            <div class="flex-grow max-w-xl mx-4">
+                <div class="relative">
+                    <input type="text" placeholder="Search in Draz"
+                        class="w-full border border-gray-300 rounded-lg py-2 pl-4 pr-12 text-sm focus:ring-brand-orange focus:border-brand-orange transition shadow-inner">
+                    <button
+                        class="absolute right-0 top-0 h-full w-12 brand-orange rounded-r-lg flex items-center justify-center brand-orange-hover transition">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button class="relative text-gray-600 hover:text-brand-orange-text transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                        </path>
+                    </svg>
+                    <span
+                        class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-4">
+
+        <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-4">
+
+            <aside class="hidden md:block md:col-span-1 bg-white rounded-xl shadow-lg p-4 h-fit">
+                <h3 class="font-bold text-lg mb-3 text-gray-700">Categories</h3>
+                <ul class="space-y-1 text-sm">
+                    <li class="p-2 rounded-lg hover:bg-gray-50 transition"><a href="#"
+                            class="text-gray-600 hover:brand-orange-text">Electronic Devices</a></li>
+                    <li class="p-2 rounded-lg hover:bg-gray-50 transition"><a href="#"
+                            class="text-gray-600 hover:brand-orange-text">Health & Beauty</a></li>
+                    <li class="p-2 rounded-lg hover:bg-gray-50 transition"><a href="#"
+                            class="text-gray-600 hover:brand-orange-text">Home & Lifestyle</a></li>
+                    <li class="p-2 rounded-lg hover:bg-gray-50 transition"><a href="#"
+                            class="text-gray-600 hover:brand-orange-text">Women's Fashion</a></li>
+                    <li class="p-2 rounded-lg hover:bg-gray-50 transition"><a href="#"
+                            class="text-gray-600 hover:brand-orange-text">Men's Fashion</a></li>
+                    <li class="p-2 rounded-lg hover:bg-gray-50 transition"><a href="#"
+                            class="text-gray-600 hover:brand-orange-text">Sports & Outdoors</a></li>
+                    <li class="p-2 rounded-lg hover:bg-gray-50 transition"><a href="#"
+                            class="text-gray-600 hover:brand-orange-text">Automotive & Motorbike</a></li>
+                    <li class="p-2 rounded-lg hover:bg-gray-50 transition"><a href="#"
+                            class="text-gray-600 hover:brand-orange-text">Groceries & Pets</a></li>
+                    <li class="p-2 rounded-lg hover:bg-gray-50 transition"><a href="#"
+                            class="text-gray-600 hover:brand-orange-text">TV & Home Appliances</a></li>
+                </ul>
+            </aside>
+
+            <div class="md:col-span-3 lg:col-span-4 space-y-4">
+                <div id="carousel"
+                    class="relative w-full overflow-hidden rounded-xl shadow-lg h-40 sm:h-64 lg:h-80 bg-gray-200">
+                    <div class="flex transition-transform duration-500 ease-in-out h-full" id="carousel-track">
+                        <div class="w-full flex-shrink-0 h-full"><img src="./images/Hero Main/hero-section.jpg"
+                                alt="Mega Sale Banner" class="w-full h-full object-cover"></div>
+                        <div class="w-full flex-shrink-0 h-full"><img src="./images/Hero Main/hero-section2.jpg"
+                                alt="New User Voucher Banner" class="w-full h-full object-cover"></div>
+                        <div class="w-full flex-shrink-0 h-full"><img src="./images/Hero Main/hero-section3.jpg"
+                                alt="Free Shipping Banner" class="w-full h-full object-cover"></div>
+                        <div class="w-full flex-shrink-0 h-full"><img src="./images/Hero Main/hero-section4.jpg"
+                                alt="Free Shipping Banner" class="w-full h-full object-cover"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 sm:grid-cols-5 gap-3">
+                    <a href="#"
+                        class="flex flex-col items-center justify-center bg-white p-3 rounded-xl shadow hover:shadow-lg transition">
+                        <img src="./images/Hero Element/Authentic Products.png" alt="Flash Sales Icon" class="w-8 h-8">
+                        <span class="text-xs text-center mt-1 text-gray-600">Authentic Product</span>
+                    </a>
+                    <a href="#"
+                        class="flex flex-col items-center justify-center bg-white p-3 rounded-xl shadow hover:shadow-lg transition">
+                        <img src="./images/Hero Element/Best Price Guaranteed.png" alt="Vouchers Icon" class="w-8 h-8">
+                        <span class="text-xs text-center mt-1 text-gray-600">Best Price Guaranteed</span>
+                    </a>
+                    <a href="#"
+                        class="flex flex-col items-center justify-center bg-white p-3 rounded-xl shadow hover:shadow-lg transition">
+                        <img src="./images/Hero Element/NationWide Delivery.png" alt="Global Collection Icon"
+                            class="w-8 h-8">
+                        <span class="text-xs text-center mt-1 text-gray-600">Global Collection</span>
+                    </a>
+                    <a href="#"
+                        class="flex flex-col items-center justify-center bg-white p-3 rounded-xl shadow hover:shadow-lg transition">
+                        <img src="./images/Hero Element/Safe Payments.png" alt="Top Rated Icon" class="w-8 h-8">
+                        <span class="text-xs text-center mt-1 text-gray-600">Safe Payment</span>
+                    </a>
+                    <a href="#"
+                        class="flex flex-col items-center justify-center bg-white p-3 rounded-xl shadow hover:shadow-lg transition">
+                        <img src="./images/Hero Element/Free & Easy Returns.png" alt="Digital Goods Icon"
+                            class="w-8 h-8">
+                        <span class="text-xs text-center mt-1 text-gray-600">Free & Easy Returns</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-white p-4 rounded-xl shadow-lg">
+            <div class="flex items-center justify-between border-b pb-3 mb-4">
+                <div class="flex items-center space-x-4">
+                    <h2 class="text-2xl font-extrabold brand-orange-text">Flash Sale</h2>
+                    <div
+                        class="flex items-center space-x-2 text-white bg-red-600 px-3 py-1 rounded-full text-sm font-mono">
+                        <span>Time Left:</span>
+                        <span id="countdown" class="font-bold">00:00:00</span>
+                    </div>
+                </div>
+                <a href="#" class="text-blue-500 font-semibold text-sm hover:text-blue-700 transition">SHOP MORE ></a>
+            </div>
+
+            <div class="flex space-x-4 overflow-x-auto pb-4 scroll-x">
+                <div
+                    class="flex-shrink-0 w-36 sm:w-48 bg-white border border-gray-100 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer">
+                    <img src="images/Just for You/JBL.jpg" alt="Portable Mini Speaker" class="w-full h-40 object-cover">
+                    <div class="p-3">
+                        <p class="text-sm font-medium text-gray-800 truncate">Portable Mini Speaker 10W</p>
+                        <p class="brand-orange-text text-xl font-bold mt-1">Rs 1050</p>
+                        <p class="text-xs text-gray-400 line-through mt-0.5">Rs 1200</p>
+                        <div class="mt-2 h-2 bg-red-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-red-600" style="width: 80%;"></div>
+                        </div>
+                        <p class="text-xs text-red-600 mt-1 font-semibold">80% Sold</p>
+                    </div>
+                </div>
+                <div
+                    class="flex-shrink-0 w-36 sm:w-48 bg-white border border-gray-100 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer">
+                    <img src="./images/Just for You/Royal Watch_.webp" alt="Smart Watch Pro Series 5"
+                        class="w-full h-40 object-cover">
+                    <div class="p-3">
+                        <p class="text-sm font-medium text-gray-800 truncate">Smart Watch Pro Series 5</p>
+                        <p class="brand-orange-text text-xl font-bold mt-1">Rs 3000</p>
+                        <p class="text-xs text-gray-400 line-through mt-0.5">Rs 5000</p>
+                        <div class="mt-2 h-2 bg-red-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-red-600" style="width: 30%;"></div>
+                        </div>
+                        <p class="text-xs text-red-600 mt-1 font-semibold">30% Sold</p>
+                    </div>
+                </div>
+                <div
+                    class="flex-shrink-0 w-36 sm:w-48 bg-white border border-gray-100 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer">
+                    <img src="./images/Just for You/mouse.jpg" alt="Wireless Ergonomic Mouse"
+                        class="w-full h-40 object-cover">
+                    <div class="p-3">
+                        <p class="text-sm font-medium text-gray-800 truncate">Wireless Ergonomic Mouse</p>
+                        <p class="brand-orange-text text-xl font-bold mt-1">Rs 1999</p>
+                        <p class="text-xs text-gray-400 line-through mt-0.5">3500</p>
+                        <div class="mt-2 h-2 bg-red-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-red-600" style="width: 95%;"></div>
+                        </div>
+                        <p class="text-xs text-red-600 mt-1 font-semibold">Almost Gone!</p>
+                    </div>
+                </div>
+                <div
+                    class="flex-shrink-0 w-36 sm:w-48 bg-white border border-gray-100 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer">
+                    <img src="./images/Just for You/tshirt.jpg" alt="Premium Cotton T-Shirt"
+                        class="w-full h-40 object-cover">
+                    <div class="p-3">
+                        <p class="text-sm font-medium text-gray-800 truncate">Premium Cotton T-Shirt</p>
+                        <p class="brand-orange-text text-xl font-bold mt-1">Rs 799</p>
+                        <p class="text-xs text-gray-400 line-through mt-0.5">Rs 1000</p>
+                        <div class="mt-2 h-2 bg-red-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-red-600" style="width: 50%;"></div>
+                        </div>
+                        <p class="text-xs text-red-600 mt-1 font-semibold">50% Sold</p>
+                    </div>
+                </div>
+                <div
+                    class="flex-shrink-0 w-36 sm:w-48 bg-white border border-gray-100 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer">
+                    <img src="./images/Just for You/multivitamin.jpg" alt="Multi-Vitamin Supplement"
+                        class="w-full h-40 object-cover">
+                    <div class="p-3">
+                        <p class="text-sm font-medium text-gray-800 truncate">Multi-Vitamin Supplement 60pc</p>
+                        <p class="brand-orange-text text-xl font-bold mt-1">Rs 1099</p>
+                        <p class="text-xs text-gray-400 line-through mt-0.5">Rs 1399</p>
+                        <div class="mt-2 h-2 bg-red-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-red-600" style="width: 10%;"></div>
+                        </div>
+                        <p class="text-xs text-red-600 mt-1 font-semibold">10% Sold</p>
+                    </div>
+                </div>
+                <div
+                    class="flex-shrink-0 w-36 sm:w-48 bg-white border border-gray-100 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer">
+                    <img src="./images/Just for You/webcam.jpg" alt="HD Webcam" class="w-full h-40 object-cover">
+                    <div class="p-3">
+                        <p class="text-sm font-medium text-gray-800 truncate">HD Webcam with Auto-Focus</p>
+                        <p class="brand-orange-text text-xl font-bold mt-1">Rs 2500</p>
+                        <p class="text-xs text-gray-400 line-through mt-0.5">Rs 3500</p>
+                        <div class="mt-2 h-2 bg-red-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-red-600" style="width: 70%;"></div>
+                        </div>
+                        <p class="text-xs text-red-600 mt-1 font-semibold">70% Sold</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="mt-8">
+            <h2 class="text-2xl font-bold text-gray-700 mb-4">Just For You</h2>
+
+            <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 2xl:grid-cols-8 gap-4">
+                </div>
+
+            <div class="text-center mt-8">
+                <button id="see-more-button"
+                    class="px-12 py-3 border border-brand-orange-text text-brand-orange-text font-semibold rounded-lg hover:bg-red-50 transition">
+                    SEE MORE
+                </button>
+            </div>
+        </div>
+
+        <footer class="mt-8 bg-white pt-8 pb-4 border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm text-gray-600">
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-gray-800">Customer Care</h4>
+                        <a href="#" class="block hover:brand-orange-text transition">Help Center</a>
+                        <a href="#" class="block hover:brand-orange-text transition">How to Buy</a>
+                        <a href="#" class="block hover:brand-orange-text transition">Corporate & Bulk Purchasing</a>
+                        <a href="#" class="block hover:brand-orange-text transition">Returns & Refunds</a>
+                        <a href="#" class="block hover:brand-orange-text transition">Daraz Shop</a>
+                        <a href="#" class="block hover:brand-orange-text transition">Contact Us</a>
+                        <a href="#" class="block hover:brand-orange-text transition">Purchase Protection</a>
+
+                        <h4 class="pt-4 font-bold text-gray-800">Make Money With Us</h4>
+                        <a href="#" class="block hover:brand-orange-text transition">Daraz University</a>
+                        <a href="#" class="block hover:brand-orange-text transition">Sell on Daraz</a>
+                        <a href="#" class="block hover:brand-orange-text transition">Join Daraz Affiliate Program</a>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-gray-800">Daraz</h4>
+                        <a href="#" class="block hover:brand-orange-text transition">About Us</a>
+                        <a href="#" class="block hover:brand-orange-text transition">Digital Payments</a>
+                        <a href="#" class="block hover:brand-orange-text transition">Daraz Donates</a>
+                        <a href="#" class="block hover:brand-orange-text transition">Daraz Blog</a>
+                        <a href="#" class="block hover:brand-orange-text transition">Terms & Conditions</a>
+                        <a href="#" class="block hover:brand-orange-text transition">Privacy Policy</a>
+                        <p class="text-xs">NTN Number : 4012118-6</p>
+                        <p class="text-xs">STRN Number : 1700401211818</p>
+                        <a href="#" class="block hover:brand-orange-text transition">Online Shopping App</a>
+                        <a href="#" class="block hover:brand-orange-text transition">Online Grocery Shopping</a>
+                        <a href="#" class="block hover:brand-orange-text transition">Daraz Exclusive</a>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2">Daraz International</h4>
+                            <div class="grid grid-cols-2 gap-y-2 text-xs">
+                                <div class="flex items-center space-x-1">
+                                    <img src="./images/Footer/Flag/Pakistan.png" alt="Flag of Pakistan"
+                                        class="w-6 h-auto">
+                                    <a href="#" class="hover:brand-orange-text transition">Pakistan</a>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <img src="./images/Footer/Flag/Bangladesh.png" alt="Flag of Bangladesh"
+                                        class="w-6 h-auto">
+                                    <a href="#" class="hover:brand-orange-text transition">Bangladesh</a>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <img src="./images/Footer/Flag/Sri Lanka.png" alt="Flag of Sri Lanka"
+                                        class="w-6 h-auto">
+                                    <a href="#" class="hover:brand-orange-text transition">Sri Lanka</a>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <img src="./images/Footer/Flag/Myanmar.png" alt="Flag of Myanmar"
+                                        class="w-6 h-auto">
+                                    <a href="#" class="hover:brand-orange-text transition">Myanmar</a>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <img src="./images/Footer/Flag/Nepal.png" alt="Flag of Nepal"
+                                        class="w-6 h-auto">
+                                    <a href="#" class="hover:brand-orange-text transition">Nepal</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2">Payment Methods</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <img src="./images/Footer/Payment Methods/Cash on Delivery.png" class="w-12 h-auto"
+                                    alt="Cash on Delivery">
+                                <img src="./images/Footer/Payment Methods/Visa.png" class="w-12 h-auto" alt="Visa">
+                                <img src="./images/Footer/Payment Methods/MasterCard.png" class="w-12 h-auto"
+                                    alt="MasterCard">
+                                <img src="./images/Footer/Payment Methods/EasyPaisa.png" class="w-12 h-auto"
+                                    alt="EasyPaisa">
+                                <img src="./images/Footer/Payment Methods/Daraz Wallet.png" class="w-12 h-auto"
+                                    alt="Daraz Wallet">
+                                <img src="./images/Footer/Payment Methods/JazzCash.png" class="w-12 h-auto"
+                                    alt="JazzCash">
+                                <img src="./images/Footer/Payment Methods/Union Pay.png" class="w-12 h-auto"
+                                    alt="Union Pay">
+                                <img src="./images/Footer/Payment Methods/HBL.png" class="w-12 h-auto" alt="HBL">
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2">Verified by</h4>
+                            <img src="./images/Footer/verfied.png" class="w-24 h-auto" alt="Verified by Daraz">
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="exclusive-deals">
+                            <h4 class="font-bold text-gray-800 mb-2">Exclusive Deals and Offers!</h4>
+                            <div class="flex items-center">
+                                <img src="./images/Footer/QR Code.png" class="w-24 h-auto rounded-lg mr-4"
+                                    alt="QR Code">
+                                <img src="./images/Footer/Daraz-Happy-Shopping.png" class="w-32 h-auto rounded-lg"
+                                    alt="Happy Shopping">
+                            </div>
+                        </div>
+                        <div class="follow-panel">
+                            <h4 class="font-bold text-gray-800 mb-2">Follow Us</h4>
+                            <img src="./images/Footer/Socials/footer-socials.png" class="w-48 h-auto" alt="Social Media Icons">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center text-sm text-gray-500 mt-8 pt-4 border-t border-gray-200">
+                    <p>&copy; 2025 Daraz Clone. All rights reserved. (Designed By Sandesh Khemani)</p>
+                </div>
+            </div>
+        </footer>
+
+
+        <script>
+            // --- Product Load More Logic ---
+            const products = [
+                { name: "Leather Wallet", price: "1599", oldPrice: "2500", rating: "4.5", image: "./images/Just for You/wallet.jpg" },
+                { name: "Bluetooth Earbuds", price: "1599", oldPrice: "2500", rating: "4.8", image: "./images/Just for You/aipods.jpg" },
+                { name: "USB-C Cable (Fast Charge)", price: "550", oldPrice: "750", rating: "4.2", image: "./images/Just for You/typec.jpg" },
+                { name: "Minimalist Backpack", price: "2500", oldPrice: "4000", rating: "4.6", image: "./images/Just for You/bag.jpg" },
+                { name: "Stainless Steel Water Bottle", price: "999", oldPrice: "1500", rating: "4.7", image: "./images/Just for You/bottle.jpg" },
+                { name: "LED Desk Lamp", price: "1599", oldPrice: "2000", rating: "4.3", image: "./images/Just for You/lamp.jpg" },
+                { name: "Gaming Mouse Pad", price: "350", oldPrice: "500", rating: "4.9", image: "./images/Just for You/mousepad.jpg" },
+                { name: "Portable Power Bank", price: "2000", oldPrice: "3000", rating: "4.4", image: "./images/Just for You/powerbank.jpg" },
+                { name: "Yoga Mat", price: "1299", oldPrice: "2000", rating: "4.1", image: "./images/Just for You/yogamat.jpg" },
+                { name: "Trimmer Machine", price: "1499", oldPrice: "2500", rating: "4.5", image: "./images/Just for You/trimmer.jpg" },
+                { name: "Car Fragrance Rotate 360", price: "699", oldPrice: "1200", rating: "4.0", image: "./images/Just for You/carfragnace.jpg" },
+                { name: "Digital Kitchen Scale", price: "1099", oldPrice: "1500", rating: "4.6", image: "./images/Just for You/scale.jpg" },
+                 { name: "Car Fragrance Rotate 360", price: "699", oldPrice: "1200", rating: "4.0", image: "./images/Just for You/carfragnace.jpg" },
+                { name: "Digital Kitchen Scale", price: "1099", oldPrice: "1500", rating: "4.6", image: "./images/Just for You/scale.jpg" },
+                 { name: "Car Fragrance Rotate 360", price: "699", oldPrice: "1200", rating: "4.0", image: "./images/Just for You/carfragnace.jpg" },
+                { name: "Digital Kitchen Scale", price: "1099", oldPrice: "1500", rating: "4.6", image: "./images/Just for You/scale.jpg" },
+                // Products 13-16
+                { name: "Wireless Keyboard", price: "3000", oldPrice: "4500", rating: "4.7", image: "./images/Just for You/keyboard.jpg" },
+                { name: "Bamboo Cutting Board", price: "800", oldPrice: "1200", rating: "4.2", image: "./images/Just for You/bamboo.jpg" },
+                { name: "Noise Cancelling Headphones", price: "7500", oldPrice: "10000", rating: "4.9", image: "./images/Just for You/headphone.jpg" },
+                { name: "Electric Toothbrush", price: "1800", oldPrice: "2500", rating: "4.3", image: "./images/Just for You/tooothbrusht.jpg" },
+                 { name: "Smart Plug 4-Pack", price: "3200", oldPrice: "5000", rating: "4.5", image: "./images/Just for You/smartplug.jpg" },
+                // Extra Products for demonstration (Loaded on click)
+                { name: "Resistance Band Set", price: "600", oldPrice: "900", rating: "4.1", image: "./images/Just for You/resistance.jpg" },
+                { name: "Gaming Laptop", price: "40000", oldPrice: "70000", rating: "4.6", image: "./images/Just for You/laptop.jpg" },
+                { name: "Xiomi Redmi 14c", price: "25000", oldPrice: "27000", rating: "4.4", image: "./images/Just for You/redmi.jpg" },
+                { name: "RGB Gaming Combo", price: "2500", oldPrice: "3000", rating: "4.1", image: "./images/Just for You/combo.jpg" },
+                { name: "Portable SSD 1TB", price: "8500", oldPrice: "12000", rating: "4.8", image: "./images/Just for You/ssd.jpg" },
+                { name: "Aromatherapy Diffuser", price: "1400", oldPrice: "2000", rating: "4.4", image: "./images/Just for You/aeromath.jpg" },
+                { name: "Running Shoes (Latest)", price: "4500", oldPrice: "7000", rating: "4.6", image: "./images/Just for You/running.jpg" },
+                { name: "Non-stick Frying Pan", price: "1100", oldPrice: "1800", rating: "4.3", image: "./images/Just for You/NonstickFryingpan.jpg" },
+                { name: "External Hard Drive 2TB", price: "6000", oldPrice: "8500", rating: "4.7", image: "./images/Just for You/hard-drive.jpg" },
+                { name: "Hand Mixer Electric", price: "2200", oldPrice: "3000", rating: "4.5", image: "./images/Just for You/mixer.jpg" },
+                { name: "Casual Denim Jacket", price: "3500", oldPrice: "5000", rating: "4.2", image: "./images/Just for You/jacket.jpg" },
+                { name: "Digital Blood Pressure Monitor", price: "2800", oldPrice: "3500", rating: "4.6", image: "./images/Just for You/blood.jpg" },
+                { name: "Car Vacuum Cleaner", price: "1700", oldPrice: "2400", rating: "4.4", image: "./images/Just for You/vacum.jpg" },
+                { name: "Foldable Camping Chair", price: "1500", oldPrice: "2200", rating: "4.1", image: "./images/Just for You/chair.jpg" },
+            ];
+
+            const PRODUCTS_TO_SHOW_INITIALLY = 21; 
+            const PRODUCTS_TO_LOAD_ON_CLICK = 15; // Load 12 more products each time
+            let productsCurrentlyVisible = PRODUCTS_TO_SHOW_INITIALLY;
+            
+            const productGrid = document.getElementById('product-grid');
+            const seeMoreButton = document.getElementById('see-more-button');
+
+            const generateProductCard = (product) => {
+                return `
+                    <a href="#" class="product-card bg-white rounded-lg shadow-sm hover:shadow-xl overflow-hidden transition-all duration-300 cursor-pointer hidden">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-32 sm:h-48 object-cover">
+                        <div class="p-2 sm:p-3">
+                            <p class="text-sm sm:text-base font-medium text-gray-800 h-10 overflow-hidden" title="${product.name}">${product.name}</p>
+                            <p class="brand-orange-text text-lg sm:text-xl font-bold mt-1">Rs ${product.price}</p>
+                            <p class="text-xs text-gray-400 line-through mt-0.5">Rs ${product.oldPrice}</p>
+                            <div class="flex items-center mt-1">
+                                <svg class="w-4 h-4 text-yellow-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.62-.921 1.92 0l1.24 3.824a1 1 0 00.95.691h4.019c.969 0 1.371 1.24.588 1.81l-3.254 2.365a1 1 0 00-.364 1.118l1.24 3.824c.3.921-.755 1.688-1.54 1.118l-3.254-2.365a1 1 0 00-1.176 0l-3.254 2.365c-.784.57-1.84-.197-1.54-1.118l1.24-3.824a1 1 0 00-.364-1.118L2.086 9.252c-.783-.57-.381-1.81.588-1.81h4.019a1 1 0 00.95-.691l1.24-3.824z"></path></svg>
+                                <span class="text-xs text-gray-600 ml-1">${product.rating}</span>
+                            </div>
+                        </div>
+                    </a>
+                `;
+            };
+
+            const renderInitialProducts = () => {
+                products.forEach(product => {
+                    productGrid.insertAdjacentHTML('beforeend', generateProductCard(product));
+                });
+                
+                const allCards = document.querySelectorAll('.product-card');
+
+                // Initially show the first batch of cards
+                for (let i = 0; i < productsCurrentlyVisible && i < allCards.length; i++) {
+                    allCards[i].classList.remove('hidden');
+                }
+
+                // Hide the button if all products are shown
+                if (productsCurrentlyVisible >= allCards.length) {
+                    seeMoreButton.classList.add('hidden');
+                }
+            };
+
+            const loadMoreProducts = () => {
+                const allCards = document.querySelectorAll('.product-card');
+                const nextBatchEnd = Math.min(productsCurrentlyVisible + PRODUCTS_TO_LOAD_ON_CLICK, allCards.length);
+
+                for (let i = productsCurrentlyVisible; i < nextBatchEnd; i++) {
+                    // Use a slight delay for a nice visual loading effect (optional)
+                    setTimeout(() => {
+                        allCards[i].classList.remove('hidden');
+                    }, (i - productsCurrentlyVisible) * 50); 
+                }
+
+                productsCurrentlyVisible = nextBatchEnd;
+
+                // Check if all products are now visible
+                if (productsCurrentlyVisible >= allCards.length) {
+                    seeMoreButton.classList.add('hidden');
+                }
+            };
+            
+            // Event listener for the "SEE MORE" button
+            seeMoreButton.addEventListener('click', loadMoreProducts);
+
+            // Execute on page load
+            document.addEventListener('DOMContentLoaded', renderInitialProducts);
+
+            // --- Other Scripts (Carousel & Countdown) ---
+
+            // --- Carousel Logic ---
+            let currentSlide = 0;
+            const track = document.getElementById('carousel-track');
+            const slides = document.querySelectorAll('#carousel-track > div');
+            const totalSlides = slides.length;
+
+            const updateCarousel = () => {
+                const offset = -currentSlide * 100;
+                track.style.transform = `translateX(${offset}%)`;
+            };
+
+            const nextSlide = () => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateCarousel();
+            };
+
+            // Auto-advance every 5 seconds
+            setInterval(nextSlide, 5000);
+            
+            // --- Countdown Logic ---
+            const countdownEl = document.getElementById('countdown');
+            // Set the sale duration to 2 hours from now for demonstration
+            let duration = 7200; // 2 hours in seconds
+
+            const updateCountdown = () => {
+                const hours = Math.floor(duration / 3600);
+                const minutes = Math.floor((duration % 3600) / 60);
+                const seconds = duration % 60;
+
+                const pad = (num) => num.toString().padStart(2, '0');
+
+                countdownEl.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+
+                if (duration <= 0) {
+                    clearInterval(timer);
+                    countdownEl.textContent = '00:00:00';
+                } else {
+                    duration--;
+                }
+            };
+
+            const timer = setInterval(updateCountdown, 1000);
+            
+            // Ensure carousel starts at the first slide on load
+            window.onload = () => {
+                updateCarousel();
+            };
+        </script>
+</body>
+
+</html>
